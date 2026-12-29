@@ -2,23 +2,60 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- This sets the tab icon to your profile photo -->
-    <link rel="icon" type="image/png" href="./src/assets/profile.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- This sets the text displayed on the browser tab -->
-    <title>Kavindu Ranasinghe</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="author" content="Kavindu Ranasinghe" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Kavindu Ranasinghe — Software Engineer, Researcher, and IEEE Volunteer Leader. Explore software engineering experience, AI/ML projects, academic qualifications, and global IEEE leadership." />
+    <meta name="keywords" content="Kavindu Ranasinghe, Software Engineer, .NET Developer, IEEE, IEEEXtreme, TechX, Sri Lanka, Portfolio, Researcher" />
+    <link rel="canonical" href="https://kavinduranasinghe.github.io/KavinduRanasinghe/" />
+    <meta property="og:title" content="Kavindu Ranasinghe | Software Engineer, Researcher & IEEE Volunteer Leader" />
+    <meta property="og:description" content="Portfolio of Kavindu Ranasinghe — Software Engineer, Researcher, and IEEE Volunteer Leader." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kavinduranasinghe.github.io/KavinduRanasinghe/" />
+    <meta property="og:site_name" content="Kavindu Ranasinghe" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kavindu Ranasinghe | Software Engineer & Researcher" />
+    <meta name="twitter:description" content="Explore Kavindu Ranasinghe's software engineering career, projects, research, and IEEE leadership." />
+    <link rel="icon" type="image/png" href="./src/assets/profile.png" />
+    <title>Kavindu Ranasinghe | Software Engineer, Researcher &amp; IEEE Volunteer Leader</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kavindu Ranasinghe",
+        "url": "https://kavinduranasinghe.github.io/KavinduRanasinghe/",
+        "email": "mailto:kavindu.ranasinghe07@gmail.com",
+        "jobTitle": "Software Engineer",
+        "sameAs": [
+          "https://www.linkedin.com/in/kavindu-ranasinghe",
+          "https://github.com/KavinduRanasinghe"
+        ],
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of Sri Jayewardenepura" },
+          { "@type": "CollegeOrUniversity", "name": "University of Westminster" },
+          { "@type": "CollegeOrUniversity", "name": "Wayamba University of Sri Lanka" }
+        ]
+      }
+    </script>
     <script>
       (function () {
-        const redirect = sessionStorage.getItem('gh-pages-path');
+        var stored = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <script>
+      (function () {
+        var redirect = sessionStorage.getItem('gh-pages-path');
         if (!redirect) return;
-
-        const knownRoutes = ['about', 'projects', 'experience', 'volunteering', 'gallery', 'contact'];
-        const [firstSegment = ''] = window.location.pathname.split('/').filter(Boolean);
-        const base = firstSegment && !knownRoutes.includes(firstSegment) ? `/${firstSegment}` : '';
-
+        var routes = ['about', 'projects', 'volunteer'];
+        var firstSegment = window.location.pathname.split('/').filter(Boolean)[0] || '';
+        var base = firstSegment && routes.indexOf(firstSegment) === -1 ? '/' + firstSegment : '';
         sessionStorage.removeItem('gh-pages-path');
-        const target = redirect.startsWith('/') ? redirect : `/${redirect}`;
-        window.history.replaceState(null, '', `${base}${target}`);
+        var target = redirect.charAt(0) === '/' ? redirect : '/' + redirect;
+        window.history.replaceState(null, '', (base || '') + target);
       })();
     </script>
   </head>
