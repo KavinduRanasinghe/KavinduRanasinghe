@@ -2,7 +2,7 @@ import profileImage from '../assets/profile.png';
 
 export const profile = {
   name: 'Kavindu Ranasinghe',
-  role: 'Software Engineer & Researcher',
+  role: 'Software Engineer',
   email: 'kavindu.ranasinghe07@gmail.com',
   phone: '+94 74 412 6175',
   location: 'Sri Lanka',

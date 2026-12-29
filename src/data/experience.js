@@ -14,7 +14,7 @@ export const experience = [
       'Serve as Scrum Master, supporting team coordination, sprint activities, and project delivery.',
       'Use Azure DevOps for source control and team collaboration.',
     ],
-    technologies: ['C#', '.NET Core', 'ASP.NET MVC', 'Blazor', 'Azure DevOps', 'Scrum'],
+    technologies: ['ASP.NET MVC', 'Blazor', 'Azure DevOps', 'Scrum'],
   },
   {
     id: 'cargills-ceylon-dotnet',
@@ -43,7 +43,7 @@ export const experience = [
       'Collaborated with team members to resolve technical issues and improve project delivery.',
       'Used Git and GitHub for version control and team collaboration.',
     ],
-    technologies: ['C#', '.NET Core', 'ASP.NET MVC', 'JavaScript', 'Git', 'Agile'],
+    technologies: ['ASP.NET MVC', 'JavaScript', 'Git', 'Agile'],
   },
   {
     id: 'roboticgen-mentor',
@@ -57,7 +57,7 @@ export const experience = [
       'Conducted 85+ mentoring sessions over 8 months.',
       'Guided young innovators in Robotics, IoT, Programming, Problem Solving, and 3D Designing.',
     ],
-    technologies: ['Robotics', 'IoT', 'Programming', '3D Designing'],
+    technologies: ['Robotics', 'IoT', '3D Designing'],
   },
   {
     id: 'hcl-intern',
