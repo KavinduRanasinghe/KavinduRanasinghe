@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Building2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import ImageLightbox from './ImageLightbox';
 import embsLogo from '../assets/volunteer/ieeeembssrilanka.jpeg';
 import ieeeComputerSocietySypLogo from '../assets/volunteer/ieeecssyp.jpeg';
@@ -74,17 +74,16 @@ export default function VolunteerRoleCard({ role }) {
           <h3>
             {primaryLink ? (
               <a className="title-link" href={primaryLink} target="_blank" rel="noreferrer">
-                {role.role} <ArrowUpRight size={16} />
+                {role.role}<span className="volunteer-card-committee"> - {role.organization}</span> <ArrowUpRight size={16} />
               </a>
             ) : (
-              role.role
+              <>{role.role}<span className="volunteer-card-committee"> - {role.organization}</span></>
             )}
           </h3>
           <div className={`volunteer-mark${logo ? ' has-logo' : ''}`} aria-hidden="true">
             {logo ? <img className="volunteer-role-logo" src={logo} alt="" /> : mark}
           </div>
         </div>
-        <p className="volunteer-organization"><Building2 size={15} /> {role.organization}</p>
         <p className="volunteer-description">{role.description}</p>
         {role.highlights?.length ? (
           <ul className="role-highlights">

@@ -73,7 +73,7 @@ export const volunteerRoles = [
   {
     id: 'ieee-cs-syp-techx-outreach-lead-2026',
     year: 2026,
-    role: 'TechX Outreach Lead',
+    role: 'IEEE CS SYP TechX Outreach Lead',
     organization: 'IEEE Computer Society Student & Young Professionals',
     period: '2026',
     links: [
