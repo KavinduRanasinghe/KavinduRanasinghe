@@ -168,7 +168,6 @@ export default function Volunteer() {
             </div>
           </section>
         ) : null}
-        <p className="content-note">Role titles, years, and contribution details are based on the supplied IEEE volunteering history and existing portfolio content. Confirm undated and overlapping entries before publication.</p>
       </section>
     </>
   );
