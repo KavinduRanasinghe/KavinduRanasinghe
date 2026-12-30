@@ -273,6 +273,7 @@ img { max-width: 100%; display: block; }
 .section-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 25px; }
 .section-heading-row .eyebrow { margin-bottom: 8px; }
 .section-heading { margin: 0; color: var(--ink-strong); font-size: clamp(27px, 3vw, 34px); font-weight: 740; letter-spacing: -0.06em; line-height: 1.2; }
+.section-heading-title-action { display: inline-flex; align-items: center; gap: 8px; margin-left: 12px; vertical-align: middle; }
 .section-description { max-width: 660px; margin: 9px 0 0; color: var(--muted); font-size: 15px; }
 .section-action { flex: 0 0 auto; }
 .text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-size: 14px; font-weight: 680; }
@@ -378,6 +379,18 @@ img { max-width: 100%; display: block; }
 .volunteer-print-header { display: none; }
 .volunteer-overview strong { display: block; font-size: 15px; }
 .volunteer-overview p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+.ieee-funding-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+.ieee-funding-panel { min-width: 0; }
+.ieee-funding-panel h3 { margin: 0 0 12px; color: var(--ink-strong); font-size: 19px; }
+.ieee-funding-table-wrap { overflow-x: auto; }
+.ieee-funding-table { width: 100%; border-collapse: collapse; background: transparent; text-align: left; }
+.ieee-funding-table th, .ieee-funding-table td { padding: 14px 10px; border-bottom: 2px solid var(--muted); vertical-align: top; }
+.ieee-funding-table thead th { color: var(--soft-muted); font-size: 14px; font-weight: 700; }
+.ieee-funding-table tbody th { color: var(--ink-strong); font-size: 16px; font-weight: 680; }
+.ieee-funding-table tbody td { color: var(--muted); font-size: 16px; }
+.ieee-funding-table tbody tr:last-child th, .ieee-funding-table tbody tr:last-child td { border-bottom: 0; }
+.ieee-funding-table tbody a { display: inline-flex; align-items: baseline; gap: 4px; color: inherit; text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 3px; }
+.ieee-funding-table tbody a:hover { color: var(--blue); }
 .year-timeline { position: relative; display: grid; gap: 44px; }
 .year-group {
   position: relative;
@@ -405,15 +418,16 @@ img { max-width: 100%; display: block; }
 .year-role-count { padding: 3px 10px; color: var(--blue-tint-text); background: var(--blue-pale); border-radius: 30px; font-size: 12px; font-weight: 650; }
 .year-toggle { color: var(--soft-muted); font-size: 12px; }
 .volunteer-role-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-.volunteer-card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, var(--surface), var(--surface-soft)); scroll-margin-top: 100px; }
+.volunteer-card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, var(--surface), var(--surface-soft)); scroll-margin-top: 88px; }
 .volunteer-card-figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .media-caption { color: var(--soft-muted); font-size: 12px; line-height: 1.4; }
 .volunteer-card-gallery { clear: both; margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .volunteer-card-gallery.single { grid-template-columns: minmax(0, 480px); }
 .volunteer-card-media { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface-soft); display: flex; justify-content: center; align-items: center; }
 .volunteer-card-image { width: 100%; max-height: 300px; height: auto; object-fit: contain; display: block; }
-.volunteer-card-share { clear: both; display: flex; align-items: center; justify-content: flex-end; gap: 9px; margin-top: 15px; }
 .volunteer-share-status { color: var(--muted); font-size: 12px; }
+.volunteer-share-status:empty { display: none; }
+.volunteer-title-copy { width: 30px; height: 30px; margin-left: 8px; vertical-align: middle; }
 .volunteer-share-button { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; color: var(--blue); background: var(--surface); cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease; }
 .volunteer-share-button:hover { border-color: var(--blue); background: var(--blue-pale); }
 .volunteer-links-row { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 16px; }
@@ -491,6 +505,13 @@ img { max-width: 100%; display: block; }
   .section-heading-row { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 19px; }
   .section-heading { font-size: 27px; }
   .project-grid, .project-grid-featured, .achievement-grid, .certification-grid, .skill-groups, .volunteer-role-grid { grid-template-columns: 1fr; }
+  .ieee-funding-table thead { display: none; }
+  .ieee-funding-table, .ieee-funding-table tbody { display: block; }
+  .ieee-funding-table tbody { display: grid; gap: 12px; }
+  .ieee-funding-table tbody tr { display: block; padding: 10px 14px; border: 1px solid var(--muted); border-radius: 10px; background: var(--surface); }
+  .ieee-funding-table tbody th, .ieee-funding-table tbody td { display: grid; grid-template-columns: minmax(112px, 0.7fr) minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; overflow-wrap: anywhere; }
+  .ieee-funding-table tbody th::before, .ieee-funding-table tbody td::before { content: attr(data-label); color: var(--soft-muted); font-size: 11px; font-weight: 650; }
+  .ieee-funding-table tbody tr > :last-child { border-bottom: 0; }
   .home-two-column { grid-template-columns: 1fr; gap: 42px; }
   .home-achievements { padding-left: 0; border-left: 0; }
   .contact-strip { align-items: flex-start; flex-direction: column; margin-top: 55px; padding: 24px; }
