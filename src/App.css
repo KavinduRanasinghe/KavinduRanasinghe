@@ -331,6 +331,7 @@ img { max-width: 100%; display: block; }
 .academic-header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .academic-main h3 { margin: 0; font-size: 17px; letter-spacing: -0.025em; }
 .academic-main p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+.academic-details { display: grid; gap: 4px; padding-left: 18px; margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .academic-period { color: var(--muted); font-size: 13px; text-align: right; }
 .academic-result { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; color: var(--blue-tint-text); font-size: 13px; font-weight: 650; }
 .certification-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }

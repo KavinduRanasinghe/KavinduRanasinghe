@@ -110,6 +110,11 @@ export default function About() {
                     <span className="academic-period">{item.period}</span>
                   </div>
                   <p>{item.institution}</p>
+                  {item.details?.length ? (
+                    <ul className="academic-details">
+                      {item.details.map((detail) => <li key={detail}>{detail}</li>)}
+                    </ul>
+                  ) : null}
                   {item.result ? <span className="academic-result"><BadgeCheck size={14} /> {item.result}</span> : null}
                   {item.image ? (
                     <button
