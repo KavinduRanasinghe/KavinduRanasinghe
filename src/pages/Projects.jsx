@@ -37,7 +37,6 @@ export default function Projects() {
         <div className="project-grid">
           {visibleProjects.map((project) => <ProjectCard project={project} key={project.id} />)}
         </div>
-        <p className="content-note">Some employer or client work is intentionally not shown here because its public-disclosure status has not been confirmed.</p>
       </section>
     </>
   );
