@@ -1,20 +1,26 @@
+import anandaCollegeLogo from '../assets/academics/anandacollege.jpg';
+import centralCollegeLogo from '../assets/academics/bibiladeniyacentralcollege.jpg';
+import universityOfWestminsterLogo from '../assets/academics/university_of_westminster_logo.jpg';
+import wayambaUniversityLogo from '../assets/academics/wusl.jpg';
 import westminsterGradImg from '../assets/academics/westminster-grad.jpg';
 import wuslGradImg from '../assets/academics/wusl-grad.jpg';
 
 export const academics = [
-  {
-    id: 'mba-usj',
-    qualification: 'Master of Business Administration',
-    institution: 'University of Sri Jayewardenepura',
-    period: 'November 2026 – Present',
-    status: 'In progress',
-  },
+  // {
+  //   id: 'mba-usj',
+  //   qualification: 'Master of Business Administration',
+  //   institution: 'University of Sri Jayewardenepura',
+  //   period: 'November 2026 – Present',
+  //   status: 'In progress',
+  //   logoLabel: 'USJ',
+  // },
   {
     id: 'westminster-cs',
     qualification: 'BSc (Hons) Computer Science',
     institution: 'University of Westminster',
     period: 'January 2022 – May 2026',
     result: 'First Class Honours',
+    logo: universityOfWestminsterLogo,
     image: westminsterGradImg,
   },
   {
@@ -23,6 +29,7 @@ export const academics = [
     institution: 'Wayamba University of Sri Lanka',
     period: 'October 2022 – October 2025',
     result: 'Second Class Lower Division',
+    logo: wayambaUniversityLogo,
     image: wuslGradImg,
   },
   {
@@ -30,12 +37,14 @@ export const academics = [
     qualification: 'Secondary Education · GCE Advanced Level (Physical Science)',
     institution: 'Ananda College Colombo',
     period: '2012 – 2020',
+    logo: anandaCollegeLogo,
   },
   {
     id: 'central-college-bibiladeniya',
     qualification: 'Primary Education',
     institution: 'Central College Bibiladeniya',
     period: '2007 – 2011',
+    logo: centralCollegeLogo,
   },
 ];
 
