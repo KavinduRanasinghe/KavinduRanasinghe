@@ -34,9 +34,13 @@ export const academics = [
   },
   {
     id: 'ananda-college',
-    qualification: 'Secondary Education · GCE Advanced Level (Physical Science)',
+    qualification: 'Secondary Education',
     institution: 'Ananda College Colombo',
     period: '2012 – 2020',
+    details: [
+      'GCE Advanced Level Examination (Physical Science), 2020',
+      'GCE Ordinary Level Examination, 2019',
+    ],
     logo: anandaCollegeLogo,
   },
   {
@@ -44,6 +48,7 @@ export const academics = [
     qualification: 'Primary Education',
     institution: 'Central College Bibiladeniya',
     period: '2007 – 2011',
+    details: ['Grade 5 Scholarship Examination'],
     logo: centralCollegeLogo,
   },
 ];
