@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container footer-inner">
         <div>
           <p className="footer-name">Kavindu Ranasinghe</p>
-          <p className="footer-note">Software Engineer & Researcher</p>
+          <p className="footer-note">Software Engineer</p>
         </div>
         <div className="footer-links" aria-label="Professional links">
           <a href={`mailto:${profile.email}`} aria-label="Email Kavindu"><Mail size={18} /></a>
