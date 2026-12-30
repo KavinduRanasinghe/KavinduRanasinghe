@@ -26,7 +26,6 @@ import mdSlsacImg from '../assets/volunteer/md-slsac.png';
 import sdgSprintsWorkshopImg from '../assets/volunteer/sdg-sprints-2025-workshop-6.jpg';
 import taViceChairImg from '../assets/volunteer/ta-vc.jpg';
 import xtreme19OrganizingCommitteeImg from '../assets/volunteer/oc-xtreme19.jpg';
-import wayaxtreme3OrganizingCommitteeImg from '../assets/volunteer/oc-wayaxtreme3.png';
 import wayaxtremeOrganizingCommitteeImg from '../assets/volunteer/wayaxtreme-oc.jpg';
 import xtremeAmbassadorImg from '../assets/gallery/xtremeambassador.jpg';
 import mlsaImg from '../assets/gallery/mlsa.jpg';
@@ -433,7 +432,7 @@ export const volunteerRoles = [
     role: 'Student Branch Ambassador',
     organization: 'IEEEXtreme 18.0',
     period: '2024',
-    images: [xtremeAmbassadorImg, wayaxtreme3OrganizingCommitteeImg, wayaxtremeOrganizingCommitteeImg],
+    images: [xtremeAmbassadorImg, wayaxtremeOrganizingCommitteeImg],
     description:
       'Served as the primary liaison between IEEEXtreme Global Program Leads and IEEE Student Branch WUSL, mobilising local participation, coordinating communication, and creating opportunities for students to engage with the global competitive-programming community.',
     highlights: [
