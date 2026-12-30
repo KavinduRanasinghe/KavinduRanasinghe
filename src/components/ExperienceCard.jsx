@@ -4,7 +4,9 @@ export default function ExperienceCard({ item }) {
   return (
     <article className="experience-card">
       <div className="experience-card-heading">
-        <div className="experience-icon"><BriefcaseBusiness size={19} /></div>
+        <div className={`experience-icon${item.logo ? ' has-logo' : ' logo-fallback'}`} aria-hidden="true">
+          {item.logo ? <img className="organization-logo-image" src={item.logo} alt="" /> : item.logoLabel || <BriefcaseBusiness size={19} />}
+        </div>
         <div className="experience-title-block">
           <h3>{item.role}</h3>
           <p>{item.organization}</p>

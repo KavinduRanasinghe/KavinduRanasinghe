@@ -1,8 +1,14 @@
+import cargillsCeylonLogo from '../assets/academics/cargills_ceylon_logo.jpg';
+import hclTechSriLankaLogo from '../assets/academics/hcltech_srilanka_logo.jpg';
+import ideaHubLogo from '../assets/academics/ideahub_pvt_ltd_logo.jpg';
+import roboticGenLogo from '../assets/academics/roboticgen_logo.jpg';
+
 export const experience = [
   {
     id: 'ideahub-software-engineer',
     role: 'Software Engineer',
     organization: 'IdeaHub Pvt Ltd',
+    logo: ideaHubLogo,
     location: 'Colombo, Sri Lanka',
     period: 'May 2026 – Present',
     summary:
@@ -20,6 +26,7 @@ export const experience = [
     id: 'cargills-ceylon-dotnet',
     role: '.NET Developer',
     organization: 'Cargills Ceylon · Contract',
+    logo: cargillsCeylonLogo,
     location: 'Colombo, Western Province, Sri Lanka · On-site',
     period: 'May 2026 – Present',
     summary:
@@ -33,6 +40,7 @@ export const experience = [
     id: 'hcl-associate',
     role: 'Associate Software Engineer',
     organization: 'HCLTech',
+    logo: hclTechSriLankaLogo,
     location: 'Colombo, Sri Lanka',
     period: 'May 2023 – April 2026',
     summary:
@@ -49,6 +57,7 @@ export const experience = [
     id: 'roboticgen-mentor',
     role: 'Mentor (L2)',
     organization: 'RoboticGen',
+    logo: roboticGenLogo,
     location: 'Colombo, Western Province, Sri Lanka',
     period: 'March 2025 – October 2025',
     summary:
@@ -63,6 +72,7 @@ export const experience = [
     id: 'hcl-intern',
     role: 'Software Engineer Intern',
     organization: 'HCLTech',
+    logo: hclTechSriLankaLogo,
     location: 'Colombo, Sri Lanka',
     period: 'November 2022 – April 2023',
     summary:

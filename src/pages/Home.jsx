@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Award, Briefcase, DollarSign, FolderKanban, Github, Linkedin, Mail, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BadgeDollarSign, Briefcase, Building2, FolderKanban, Github, HeartHandshake, Linkedin, Mail, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
@@ -7,12 +7,27 @@ import { volunteerRoles } from '../data/volunteerRoles';
 const LEADERSHIP_PATTERN = /(lead|chair|coordinator|secretary|ambassador|webmaster)/i;
 const leadershipRolesCount = volunteerRoles.filter((role) => LEADERSHIP_PATTERN.test(role.role)).length;
 
+function getParentOrganization(organization) {
+  const name = organization.toLowerCase();
+  if (name.includes('ieee') || name.includes('embs') || name.includes('ypsl') || name.includes('young professionals')) return 'IEEE';
+  if (name.includes('microsoft') || name.includes('mlsa')) return 'MLSA';
+  if (name.includes('seds')) return 'SEDS';
+  if (name.includes('stemup')) return 'STEMUP';
+  if (name.includes('world food forum')) return 'World Food Forum';
+  if (name.includes('aiesec')) return 'AIESEC';
+  return organization.trim().toLowerCase();
+}
+
+const volunteerOrganizationCount = new Set(volunteerRoles.map((role) => getParentOrganization(role.organization))).size;
+const ieeeFundingUsd = volunteerRoles.reduce((total, role) => total + (role.fundingUsd || 0), 0);
+
 const highlights = [
-  { value: '4+', label: 'Years in professional software work', icon: Briefcase },
-  { value: `${projects.length}`, label: 'Projects completed', icon: FolderKanban },
-  { value: `${volunteerRoles.length}`, label: 'Volunteering roles held', icon: Users },
-  { value: `${leadershipRolesCount}`, label: 'Leadership roles', icon: Award },
-  { value: 'USD 5,200+', label: 'IEEE funds', icon: DollarSign },
+  { value: '4+', label: 'Software years', icon: Briefcase },
+  { value: `${projects.length}`, label: 'Projects', icon: FolderKanban },
+  { value: `${volunteerRoles.length}`, label: 'Volunteer roles', icon: HeartHandshake },
+  { value: `${volunteerOrganizationCount}`, label: 'Organizations', icon: Building2 },
+  { value: `${leadershipRolesCount}`, label: 'Leadership', icon: Trophy },
+  { value: `USD ${ieeeFundingUsd.toLocaleString()}+`, label: 'IEEE funding', icon: BadgeDollarSign },
 ];
 
 export default function Home() {
@@ -39,7 +54,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="metrics-grid metrics-grid-five" aria-label="Portfolio highlights">
+      <section className="metrics-grid metrics-grid-six" aria-label="Portfolio highlights">
         {highlights.map(({ value, label, icon: Icon }) => (
           <div className="metric-item" key={label}>
             <span className="metric-icon"><Icon size={20} /></span>

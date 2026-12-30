@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Download, Users } from 'lucide-react';
 import PageIntro from '../components/PageIntro';
 import SectionHeading from '../components/SectionHeading';
@@ -22,6 +22,16 @@ export default function Volunteer() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [activeYear, setActiveYear] = useState('All');
   const [expandedYears, setExpandedYears] = useState(() => new Set(volunteerYears));
+
+  useEffect(() => {
+    const roleId = decodeURIComponent(window.location.hash.slice(1));
+    if (!roleId) return undefined;
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(roleId)?.scrollIntoView({ block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const filteredRoles = useMemo(() => {
     return volunteerRoles.filter((role) => {
@@ -70,7 +80,7 @@ export default function Volunteer() {
         description="A year-wise record of my volunteer, leadership, outreach, and student-community roles. Every role has its own card and contribution summary."
       />
       <div className="volunteer-print-header">
-        <h1>Kavindu Ranasinghe — Volunteer &amp; Leadership CV</h1>
+        <h1>Kavindu Ranasinghe, Volunteer &amp; Leadership CV</h1>
         <p>kavinduranasinghe@ieee.org · IEEE Membership ID: 98708717 · linkedin.com/in/kavindu-ranasinghe</p>
       </div>
       <section className="volunteer-overview">
@@ -151,8 +161,8 @@ export default function Volunteer() {
           })}
         </div>
         {filteredUndatedRoles.length > 0 ? (
-          <section className="year-group undated-year-group" aria-labelledby="dates-to-confirm">
-            <div className="undated-year-heading" id="dates-to-confirm">Dates to confirm</div>
+          <section className="year-group undated-year-group" aria-labelledby="undated-roles">
+            <div className="undated-year-heading" id="undated-roles">Undated roles</div>
             <div className="volunteer-role-grid">
               {filteredUndatedRoles.map((role) => <VolunteerRoleCard role={role} key={role.id} />)}
             </div>

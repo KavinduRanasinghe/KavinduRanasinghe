@@ -101,7 +101,9 @@ export default function About() {
           <div className="academics-list">
             {academics.map((item) => (
               <article className="academic-card" key={item.id}>
-                <span className="academic-icon"><GraduationCap size={21} /></span>
+                <span className={`academic-icon${item.logo ? ' has-logo' : ' logo-fallback'}`} aria-hidden="true">
+                  {item.logo ? <img className="organization-logo-image" src={item.logo} alt="" /> : item.logoLabel || <GraduationCap size={21} />}
+                </span>
                 <div className="academic-main">
                   <div className="academic-header-row">
                     <h3>{item.qualification}</h3>
@@ -113,10 +115,10 @@ export default function About() {
                     <button
                       type="button"
                       className="academic-media zoomable-media"
-                      onClick={() => setZoomedImage({ src: item.image, alt: `${item.qualification} — ${item.institution}` })}
+                      onClick={() => setZoomedImage({ src: item.image, alt: `${item.qualification}, ${item.institution}` })}
                       aria-label={`Zoom ${item.qualification} image`}
                     >
-                      <img src={item.image} alt={`${item.qualification} — ${item.institution}`} loading="lazy" />
+                      <img src={item.image} alt={`${item.qualification}, ${item.institution}`} loading="lazy" />
                     </button>
                   ) : null}
                 </div>
@@ -132,8 +134,12 @@ export default function About() {
           {achievements.map((item) => (
             <article className="achievement-card" key={item.id}>
               <div className="achievement-card-top">
-                <span className="achievement-icon"><Award size={19} /></span>
-                <span className="achievement-year">{item.year}</span>
+                {item.badgeImage ? (
+                  <img className="achievement-badge" src={item.badgeImage} alt={`${item.title} badge`} loading="lazy" />
+                ) : (
+                  <span className="achievement-icon"><Award size={19} /></span>
+                )}
+                {item.year ? <span className="achievement-year">{item.year}</span> : null}
               </div>
               <h3>
                 {item.link ? (
@@ -144,8 +150,15 @@ export default function About() {
                   item.title
                 )}
               </h3>
-              <p className="achievement-context">{item.context}</p>
+              <p className="achievement-context">
+                {item.context}{item.issued ? ` · Issued ${item.issued}` : ''}
+              </p>
               <p className="achievement-description">{item.description}</p>
+              {item.verificationLink ? (
+                <a className="text-link achievement-verify-link" href={item.verificationLink} target="_blank" rel="noopener noreferrer">
+                  Verify Credential <ArrowUpRight size={15} />
+                </a>
+              ) : null}
               {item.images?.length ? (
                 <div className="achievement-images">
                   {item.images.map((src, index) => (
