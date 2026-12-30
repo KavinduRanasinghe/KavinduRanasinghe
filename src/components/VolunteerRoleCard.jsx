@@ -116,6 +116,18 @@ export default function VolunteerRoleCard({ role }) {
             ) : (
               <>{role.role}<span className="volunteer-card-committee"> - {role.organization}</span></>
             )}
+            <button
+              type="button"
+              className="volunteer-share-button volunteer-title-copy print-hide"
+              onClick={copyRoleLink}
+              aria-label={`Copy direct link to ${role.role} at ${role.organization}`}
+              title="Copy role link"
+            >
+              {linkStatus === 'Role link copied.' ? <Check size={16} /> : <Link2 size={16} />}
+            </button>
+            <span className="volunteer-share-status volunteer-title-copy-status print-hide" aria-live="polite">
+              {linkStatus}
+            </span>
           </h3>
           <div className={`volunteer-mark${logo ? ' has-logo' : ''}`} aria-hidden="true">
             {logo ? <img className="volunteer-role-logo" src={logo} alt="" /> : mark}
@@ -161,18 +173,6 @@ export default function VolunteerRoleCard({ role }) {
             })}
           </div>
         ) : null}
-        <div className="volunteer-card-share">
-          <span className="volunteer-share-status" aria-live="polite">{linkStatus}</span>
-          <button
-            type="button"
-            className="volunteer-share-button"
-            onClick={copyRoleLink}
-            aria-label={`Copy direct link to ${role.role} at ${role.organization}`}
-            title="Copy role link"
-          >
-            {linkStatus === 'Role link copied.' ? <Check size={17} /> : <Link2 size={17} />}
-          </button>
-        </div>
       </article>
       <ImageLightbox
         src={zoomedImage?.src}

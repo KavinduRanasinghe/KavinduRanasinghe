@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Download, Users } from 'lucide-react';
+import { ArrowUpRight, Check, Download, Link2, Users } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import PageIntro from '../components/PageIntro';
 import SectionHeading from '../components/SectionHeading';
 import VolunteerRoleCard from '../components/VolunteerRoleCard';
+import { ieeeFunding, travelGrants } from '../data/ieeeFunding';
 import { volunteerRoles, volunteerYears, undatedVolunteerRoles } from '../data/volunteerRoles';
 
 const filters = ['All', 'IEEE', 'Other'];
@@ -19,19 +21,21 @@ function isIeeeRole(role) {
 }
 
 export default function Volunteer() {
+  const location = useLocation();
   const [activeFilter, setActiveFilter] = useState('All');
   const [activeYear, setActiveYear] = useState('All');
   const [expandedYears, setExpandedYears] = useState(() => new Set(volunteerYears));
+  const [fundingLinkStatus, setFundingLinkStatus] = useState('');
 
   useEffect(() => {
-    const roleId = decodeURIComponent(window.location.hash.slice(1));
+    const roleId = decodeURIComponent(location.hash.slice(1));
     if (!roleId) return undefined;
 
     const frame = window.requestAnimationFrame(() => {
       document.getElementById(roleId)?.scrollIntoView({ block: 'start' });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [location.hash]);
 
   const filteredRoles = useMemo(() => {
     return volunteerRoles.filter((role) => {
@@ -68,6 +72,18 @@ export default function Volunteer() {
       else next.add(year);
       return next;
     });
+  };
+
+  const copyFundingLink = async () => {
+    const fundingUrl = new URL(window.location.href);
+    fundingUrl.hash = 'ieee-funding';
+
+    try {
+      await navigator.clipboard.writeText(fundingUrl.toString());
+      setFundingLinkStatus('Funding link copied.');
+    } catch {
+      setFundingLinkStatus('Could not copy the funding link. Check clipboard permissions.');
+    }
   };
 
   const totalVisible = filteredRoles.length + filteredUndatedRoles.length;
@@ -168,6 +184,89 @@ export default function Volunteer() {
             </div>
           </section>
         ) : null}
+      </section>
+      <section className="content-section ieee-funding-section" id="ieee-funding">
+        <SectionHeading
+          eyebrow="FUNDING & TRAVEL SUPPORT"
+          title="IEEE funding"
+          description="Successful applications I led or contributed to. Amounts are the total grant to each project."
+          titleAction={
+            <>
+              <button
+                type="button"
+                className="volunteer-share-button print-hide"
+                onClick={copyFundingLink}
+                aria-label="Copy link to IEEE funding section"
+                title="Copy funding section link"
+              >
+                {fundingLinkStatus === 'Funding link copied.' ? <Check size={17} /> : <Link2 size={17} />}
+              </button>
+              <span className="volunteer-share-status funding-title-copy-status print-hide" aria-live="polite">
+                {fundingLinkStatus}
+              </span>
+            </>
+          }
+        />
+        <div className="ieee-funding-grid">
+          <section className="ieee-funding-panel" aria-labelledby="project-funding-heading">
+            <h3 id="project-funding-heading">Successful applications</h3>
+            <div className="ieee-funding-table-wrap">
+              <table className="ieee-funding-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Project</th>
+                    <th scope="col">Funder</th>
+                    <th scope="col">Year</th>
+                    <th scope="col">Grant</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ieeeFunding.map(({ project, funder, year, grant, url }) => (
+                    <tr key={project}>
+                      <th scope="row" data-label="Project">
+                        <a href={url} target="_blank" rel="noreferrer">
+                          {project}<ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      </th>
+                      <td data-label="Funder">{funder}</td>
+                      <td data-label="Year">{year}</td>
+                      <td data-label="Grant">{grant}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section className="ieee-funding-panel" aria-labelledby="travel-grants-heading">
+            <h3 id="travel-grants-heading">Travel grants received</h3>
+            <div className="ieee-funding-table-wrap">
+              <table className="ieee-funding-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Conference</th>
+                    <th scope="col">Organization unit</th>
+                    <th scope="col">Year</th>
+                    <th scope="col">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {travelGrants.map(({ conference, organizationUnit, year, amount, url }) => (
+                    <tr key={conference}>
+                      <th scope="row" data-label="Conference">
+                        <a href={url} target="_blank" rel="noreferrer">
+                          {conference}<ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      </th>
+                      <td data-label="Organization unit">{organizationUnit}</td>
+                      <td data-label="Year">{year}</td>
+                      <td data-label="Amount">{amount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
       </section>
     </>
   );
